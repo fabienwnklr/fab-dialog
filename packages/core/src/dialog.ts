@@ -145,6 +145,10 @@ export class Dialog {
   }
 
   private setupDrag(handle: HTMLElement, element: HTMLElement) {
+    let initialTouchX: number;
+    let initialTouchY: number;
+    const DRAG_THRESHOLD = 5; // Pixels to move before considering it a drag
+
     const startDrag = (clientX: number, clientY: number) => {
       if (this.isResizing || this.isExpanded) return;
       this.isDragging = true;
@@ -204,9 +208,9 @@ export class Dialog {
 
     const onTouchStart = (e: TouchEvent) => {
       if (e.touches.length === 1) {
-        e.preventDefault(); // Prevent scrolling/zooming
         e.stopPropagation();
-        startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        initialTouchX = e.touches[0].clientX;
+        initialTouchY = e.touches[0].clientY;
         document.addEventListener("touchmove", onTouchMove, { passive: false });
         document.addEventListener("touchend", onTouchEnd);
       }
@@ -214,8 +218,18 @@ export class Dialog {
 
     const onTouchMove = (e: TouchEvent) => {
       if (e.touches.length === 1) {
-        e.preventDefault(); // Prevent scrolling/zooming
-        doDrag(e.touches[0].clientX, e.touches[0].clientY);
+        const currentTouchX = e.touches[0].clientX;
+        const currentTouchY = e.touches[0].clientY;
+        const deltaX = Math.abs(currentTouchX - initialTouchX);
+        const deltaY = Math.abs(currentTouchY - initialTouchY);
+
+        if (!this.isDragging && (deltaX > DRAG_THRESHOLD || deltaY > DRAG_THRESHOLD)) {
+          startDrag(initialTouchX, initialTouchY);
+          e.preventDefault();
+        } else if (this.isDragging) {
+          e.preventDefault();
+          doDrag(currentTouchX, currentTouchY);
+        }
       }
     };
 
@@ -230,6 +244,10 @@ export class Dialog {
   }
 
   private setupResize(handle: HTMLElement, element: HTMLElement) {
+    let initialTouchX: number;
+    let initialTouchY: number;
+    const RESIZE_THRESHOLD = 5; // Pixels to move before considering it a resize
+
     const startResize = (clientX: number, clientY: number) => {
       if (this.isDragging || this.isExpanded) return; // Disable resize if expanded
       this.isResizing = true;
@@ -281,9 +299,9 @@ export class Dialog {
 
     const onTouchStart = (e: TouchEvent) => {
       if (e.touches.length === 1) {
-        e.preventDefault(); // Prevent scrolling/zooming
         e.stopPropagation();
-        startResize(e.touches[0].clientX, e.touches[0].clientY);
+        initialTouchX = e.touches[0].clientX;
+        initialTouchY = e.touches[0].clientY;
         document.addEventListener("touchmove", onTouchMove, { passive: false });
         document.addEventListener("touchend", onTouchEnd);
       }
@@ -291,8 +309,18 @@ export class Dialog {
 
     const onTouchMove = (e: TouchEvent) => {
       if (e.touches.length === 1) {
-        e.preventDefault(); // Prevent scrolling/zooming
-        doResize(e.touches[0].clientX, e.touches[0].clientY);
+        const currentTouchX = e.touches[0].clientX;
+        const currentTouchY = e.touches[0].clientY;
+        const deltaX = Math.abs(currentTouchX - initialTouchX);
+        const deltaY = Math.abs(currentTouchY - initialTouchY);
+
+        if (!this.isResizing && (deltaX > RESIZE_THRESHOLD || deltaY > RESIZE_THRESHOLD)) {
+          startResize(initialTouchX, initialTouchY);
+          e.preventDefault();
+        } else if (this.isResizing) {
+          e.preventDefault();
+          doResize(currentTouchX, currentTouchY);
+        }
       }
     };
 
