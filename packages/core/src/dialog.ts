@@ -65,6 +65,10 @@ export class Dialog {
         break;
     }
 
+    // Ensure dialog does not exceed viewport dimensions
+    width = Math.min(width, viewportWidth);
+    height = Math.min(height, viewportHeight);
+
     return { width, height };
   }
 
@@ -212,8 +216,11 @@ export class Dialog {
       const dx = e.clientX - this.initialMouseX;
       const dy = e.clientY - this.initialMouseY;
 
-      element.style.width = `${Math.max(this.initialWidth + dx, 300)}px`; // Minimum width
-      element.style.height = `${Math.max(this.initialHeight + dy, 200)}px`; // Minimum height
+      const newWidth = Math.max(this.initialWidth + dx, 300); // Minimum width
+      const newHeight = Math.max(this.initialHeight + dy, 200); // Minimum height
+
+      element.style.width = `${Math.min(newWidth, window.innerWidth)}px`;
+      element.style.height = `${Math.min(newHeight, window.innerHeight)}px`;
     };
 
     const onMouseUp = () => {
