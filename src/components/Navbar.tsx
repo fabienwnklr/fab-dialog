@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Home, BookOpenText, PlayCircle } from "lucide-react"; // Import PlayCircle icon
+import { Home, BookOpenText } from "lucide-react"; // Removed PlayCircle icon
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "./ThemeToggle"; // Import ThemeToggle
@@ -19,11 +19,7 @@ const Navbar: React.FC = () => {
               <Home className="mr-2 h-4 w-4" /> Accueil
             </Link>
           </Button>
-          <Button variant="ghost" asChild>
-            <Link to="/#dialog-manager-section"> {/* Link to the section ID */}
-              <PlayCircle className="mr-2 h-4 w-4" /> Tester FabDialog
-            </Link>
-          </Button>
+          {/* Removed "Tester FabDialog" button */}
           <Button variant="ghost" asChild>
             <Link to="/documentation">
               <BookOpenText className="mr-2 h-4 w-4" /> Documentation
