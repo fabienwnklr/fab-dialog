@@ -1,0 +1,141 @@
+@use "sass:color";
+
+// Light theme RGB components for primary
+$light-primary: #0F1928;
+$light-primary-foreground: #fff;
+$light-accent: color.adjust($light-primary, $lightness: 10%);
+$light-accent-foreground: #fff;
+$light-background-color: #fff;
+$light-foreground: #000;
+$light-border-color: #d4d4d8; // Couleur de bordure plus neutre
+$light-input-bg-color: #f0f0f0; // Couleur de fond pour les inputs
+$light-ring-color: #0F1928; // Couleur de l'anneau de focus
+$light-muted-bg-color: color.adjust(color.adjust($light-primary, $saturation: -20%), $lightness: 30%);
+$light-muted-foreground: #fff;
+$light-destructive : #aa1212;
+$light-destructive-foreground: #fff;
+$light-focused-shadow-color: #{color.adjust($light-primary, $lightness: 60%)};
+// Les variables $light-popover-bg-color, $light-popover-foreground, $light-card-bg-color, $light-card-foreground ont été supprimées.
+$radius: 0.5rem;
+$btn-radius: 0.375rem;
+
+// Dark theme RGB components for primary
+$dark-primary: #60A5FA; // A lighter blue for dark mode
+$dark-primary-foreground: #000;
+$dark-accent: color.adjust($dark-primary, $lightness: -50%);
+$dark-accent-foreground: #ededed;
+$dark-background-color: #1a1a1a; // Darker background
+$dark-foreground: #ededed; // Lighter text
+$dark-border-color: #3a3a3a; // Couleur de bordure plus foncée
+$dark-input-bg-color: #2a2a2a; // Couleur de fond pour les inputs
+$dark-ring-color: #60A5FA; // Couleur de l'anneau de focus
+$dark-muted-bg-color: color.adjust(color.adjust($dark-primary, $saturation: -20%), $lightness: -60%);
+$dark-muted-foreground: #f0f0f0;
+$dark-destructive : #671313; // Red for dark mode
+$dark-destructive-foreground: #fff;
+$dark-focused-shadow-color: #{color.adjust($dark-primary, $lightness: -40%)};
+// Les variables $dark-popover-bg-color, $dark-popover-foreground, $dark-card-bg-color, $dark-card-foreground ont été supprimées.
+
+
+:root {
+  // Couleurs
+  --fab-dialog-background: #{$light-background-color};
+  --fab-dialog-border: #{$light-border-color};
+  --fab-dialog-input: #{$light-input-bg-color};
+  --fab-dialog-ring: #{$light-ring-color};
+  --fab-dialog-primary: #{$light-primary};
+  --fab-dialog-primary-foreground: #{$light-primary-foreground};
+  --fab-dialog-secondary: #{$light-muted-bg-color};
+  --fab-dialog-secondary-foreground: #{$light-muted-foreground};
+  --fab-dialog-muted: #{$light-muted-bg-color};
+  --fab-dialog-muted-foreground: #{$light-muted-foreground};
+  --fab-dialog-destructive: #{$light-destructive};
+  --fab-dialog-destructive-foreground: #{$light-destructive-foreground};
+  --fab-dialog-foreground: #{$light-foreground};
+  --fab-dialog-accent: #{$light-accent};
+  --fab-dialog-accent-foreground: #{$light-accent-foreground};
+  --fab-dialog-focused-shadow-color: #{$light-focused-shadow-color};
+  // Les variables --fab-dialog-popover, --fab-dialog-popover-foreground, --fab-dialog-card, --fab-dialog-card-foreground ont été supprimées.
+
+  // Rayon de bordure
+  --fab-dialog-radius: #{$radius};
+
+  // Tailles
+  --fab-dialog-min-width: 50px;
+  --fab-dialog-min-height: 160px;
+  --fab-dialog-header-padding: 0.75rem;
+  --fab-dialog-content-padding: 1rem;
+  --fab-dialog-title-font-size: 1.125rem;
+  --fab-dialog-title-font-weight: 600;
+  --fab-dialog-control-button-padding: 0.25rem;
+  --fab-dialog-control-button-icon-size: 1.25rem;
+  --fab-dialog-resize-handle-size: 24px;
+  --fab-dialog-resize-handle-line-color: #{color.adjust($light-primary, $lightness: -20%)};
+  --fab-dialog-resize-handle-line-opacity: 0.6;
+  --fab-dialog-button-radius: #{$btn-radius};
+
+  // Variables pour les onglets de dialogue vanilla
+  --fab-dialog-tabs-background: #{$light-background-color};
+  --fab-dialog-tabs-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  /* shadow-lg */
+  --fab-dialog-tabs-z-index: 10000;
+  --fab-dialog-tabs-gap: 0.5rem;
+  --fab-dialog-tabs-sidebar-width: 200px; // Default width for left/right tabs
+
+  --fab-dialog-tab-background: var(--fab-dialog-muted);
+  --fab-dialog-tab-foreground: var(--fab-dialog-muted-foreground);
+  --fab-dialog-tab-hover-background: var(--fab-dialog-accent);
+  --fab-dialog-tab-hover-foreground: var(--fab-dialog-accent-foreground);
+  --fab-dialog-tab-selected-background: var(--fab-dialog-primary);
+  --fab-dialog-tab-selected-foreground: var(--fab-dialog-primary-foreground);
+  --fab-dialog-tab-selected-border: var(--fab-dialog-primary);
+  --fab-dialog-tab-selected-hover-background: #{color.adjust($light-primary, $lightness: 10%)};
+  --fab-dialog-tab-padding: 0.375rem 0.75rem;
+  --fab-dialog-tab-font-size: 0.875rem;
+  --fab-dialog-tab-radius: #{$radius};
+  --fab-dialog-tab-gap: 0.5rem;
+  --fab-dialog-tab-title-max-width: 150px;
+
+  --fab-dialog-tab-close-button-padding: 0.125rem;
+  --fab-dialog-tab-close-button-foreground: var(--fab-dialog-muted-foreground);
+  --fab-dialog-tab-close-button-hover-background: var(--fab-dialog-destructive);
+  --fab-dialog-tab-close-button-hover-foreground: var(--fab-dialog-destructive-foreground);
+  --fab-dialog-tab-close-button-icon-size: 0.75rem;
+}
+
+.dark {
+  --fab-dialog-background: #{$dark-background-color};
+  --fab-dialog-border: #{$dark-border-color};
+  --fab-dialog-input: #{$dark-input-bg-color};
+  --fab-dialog-ring: #{$dark-ring-color};
+  --fab-dialog-primary: #{$dark-primary};
+  --fab-dialog-primary-foreground: #{$dark-primary-foreground};
+  --fab-dialog-secondary: #{$dark-muted-bg-color};
+  --fab-dialog-secondary-foreground: #{$dark-muted-foreground};
+  --fab-dialog-muted: #{$dark-muted-bg-color};
+  --fab-dialog-muted-foreground: #{$dark-muted-foreground};
+  --fab-dialog-destructive: #{$dark-destructive};
+  --fab-dialog-destructive-foreground: #{$dark-destructive-foreground};
+  --fab-dialog-foreground: #{$dark-foreground};
+  --fab-dialog-accent: #{$dark-accent};
+  --fab-dialog-accent-foreground: #{$dark-accent-foreground};
+  --fab-dialog-focused-shadow-color: #{$dark-focused-shadow-color};
+  // Les variables --fab-dialog-popover, --fab-dialog-popover-foreground, --fab-dialog-card, --fab-dialog-card-foreground ont été supprimées.
+
+  --fab-dialog-resize-handle-line-color: #{color.adjust($dark-primary, $lightness: -20%)};
+
+  --fab-dialog-tabs-background: #{$dark-background-color};
+  --fab-dialog-tabs-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2); /* Darker shadow */
+
+  --fab-dialog-tab-background: var(--fab-dialog-muted);
+  --fab-dialog-tab-foreground: var(--fab-dialog-muted-foreground);
+  --fab-dialog-tab-hover-background: var(--fab-dialog-accent);
+  --fab-dialog-tab-hover-foreground: var(--fab-dialog-accent-foreground);
+  --fab-dialog-tab-selected-background: var(--fab-dialog-primary);
+  --fab-dialog-tab-selected-foreground: var(--fab-dialog-primary-foreground);
+  --fab-dialog-tab-selected-border: var(--fab-dialog-primary);
+  --fab-dialog-tab-selected-hover-background: #{color.adjust($dark-primary, $lightness: -10%)};
+  --fab-dialog-tab-close-button-foreground: var(--fab-dialog-muted-foreground);
+  --fab-dialog-tab-close-button-hover-background: var(--fab-dialog-destructive);
+  --fab-dialog-tab-close-button-hover-foreground: var(--fab-dialog-destructive-foreground);
+}

@@ -1,0 +1,180 @@
+/* Styles for the custom vanilla dialog tabs */
+.fab-dialog-tabs-container {
+  position: fixed;
+  background-color: var(--fab-dialog-tabs-background);
+  padding: var(--fab-dialog-tabs-padding);
+  box-shadow: var(--fab-dialog-tabs-shadow);
+  z-index: var(--fab-dialog-tabs-z-index);
+  display: flex;
+  gap: var(--fab-dialog-tabs-gap);
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: all 0.2s ease-in-out; // Smooth transitions for position changes
+}
+
+.fab-dialog-tabs-container--bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  align-items: center;
+  flex-direction: row;
+  width: 100%;
+  height: auto;
+}
+
+.fab-dialog-tabs-container--top {
+  top: 0;
+  left: 0;
+  right: 0;
+  align-items: center;
+  flex-direction: row;
+  width: 100%;
+  height: auto;
+}
+
+.fab-dialog-tabs-container--left {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--fab-dialog-tabs-sidebar-width);
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100vh;
+}
+
+.fab-dialog-tabs-container--right {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: var(--fab-dialog-tabs-sidebar-width);
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100vh;
+}
+
+// Common scroll wrapper styles
+.fab-dialog-tabs-scroll-wrapper {
+  flex-grow: 1;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar { display: none; }
+  scrollbar-width: none;
+}
+
+// Horizontal scroll wrapper (top/bottom)
+.fab-dialog-tabs-container--top .fab-dialog-tabs-scroll-wrapper,
+.fab-dialog-tabs-container--bottom .fab-dialog-tabs-scroll-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  text-align: left;
+}
+
+// Vertical scroll wrapper (left/right)
+.fab-dialog-tabs-container--left .fab-dialog-tabs-scroll-wrapper,
+.fab-dialog-tabs-container--right .fab-dialog-tabs-scroll-wrapper {
+  overflow-y: auto;
+  overflow-x: hidden;
+  white-space: normal;
+  width: 100%;
+}
+
+// Common tabs list styles
+.fab-dialog-tabs-list {
+  gap: var(--fab-dialog-tabs-gap);
+}
+
+// Horizontal tabs list (top/bottom)
+.fab-dialog-tabs-container--top .fab-dialog-tabs-list,
+.fab-dialog-tabs-container--bottom .fab-dialog-tabs-list {
+  display: inline-flex;
+  padding-right: var(--fab-dialog-tabs-gap);
+}
+
+// Vertical tabs list (left/right)
+.fab-dialog-tabs-container--left .fab-dialog-tabs-list,
+.fab-dialog-tabs-container--right .fab-dialog-tabs-list {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--fab-dialog-tabs-gap);
+  padding-right: 0;
+  width: 100%;
+}
+
+// Common tab styles
+.fab-dialog-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--fab-dialog-tab-gap);
+  padding: var(--fab-dialog-tab-padding);
+  font-size: var(--fab-dialog-tab-font-size);
+  border-radius: var(--fab-dialog-tab-radius);
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+  cursor: pointer;
+  background-color: var(--fab-dialog-tab-background);
+  color: var(--fab-dialog-tab-foreground);
+  border: 1px solid transparent;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: var(--fab-dialog-tab-hover-background);
+    color: var(--fab-dialog-tab-hover-foreground);
+  }
+}
+
+/* Style for the selected (focused) dialog tab */
+.fab-dialog-tab--selected {
+  background-color: var(--fab-dialog-tab-selected-background);
+  color: var(--fab-dialog-tab-selected-foreground);
+  border-color: var(--fab-dialog-tab-selected-border);
+  font-weight: 600; /* Make text bolder */
+
+  &:hover {
+    background-color: var(--fab-dialog-tab-selected-hover-background);
+    color: var(--fab-dialog-tab-selected-foreground); /* Keep foreground color consistent on hover */
+  }
+}
+
+// Vertical tab specific styles
+.fab-dialog-tabs-container--left .fab-dialog-tab,
+.fab-dialog-tabs-container--right .fab-dialog-tab {
+  width: calc(100% - (var(--fab-dialog-tabs-padding) * 2)); // Adjust width to fit sidebar with padding
+  justify-content: flex-start;
+}
+
+// Scroll buttons
+.fab-dialog-scroll-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  background-color: var(--fab-dialog-muted);
+  color: var(--fab-dialog-muted-foreground);
+  border-radius: var(--fab-dialog-tab-radius);
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: var(--fab-dialog-accent);
+    color: var(--fab-dialog-accent-foreground);
+  }
+
+  &.hidden {
+    display: none;
+  }
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+/* Hover effect for close button in tabs */
+.fab-dialog-tab-close-button {
+  border-radius: var(--fab-dialog-button-radius);
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+  &:hover {
+    background-color: var(--fab-dialog-tab-close-button-hover-background);
+    color: var(--fab-dialog-tab-close-button-hover-foreground);
+  }
+}

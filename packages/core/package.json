@@ -1,0 +1,17 @@
+{
+  "name": "fab-dialog",
+  "version": "0.1.0",
+  "description": "Core vanilla TypeScript library for shared components.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "^5.5.3"
+  },
+  "files": ["dist", "src"]
+}
