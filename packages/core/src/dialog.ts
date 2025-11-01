@@ -208,7 +208,7 @@ export class Dialog {
 
     const onTouchStart = (e: TouchEvent) => {
       if (e.touches.length === 1) {
-        e.stopPropagation();
+        // Do NOT call e.preventDefault() or e.stopPropagation() here immediately
         initialTouchX = e.touches[0].clientX;
         initialTouchY = e.touches[0].clientY;
         document.addEventListener("touchmove", onTouchMove, { passive: false });
@@ -224,10 +224,13 @@ export class Dialog {
         const deltaY = Math.abs(currentTouchY - initialTouchY);
 
         if (!this.isDragging && (deltaX > DRAG_THRESHOLD || deltaY > DRAG_THRESHOLD)) {
+          // Only start drag and prevent default if threshold is met
           startDrag(initialTouchX, initialTouchY);
-          e.preventDefault();
+          e.preventDefault(); // Prevent scrolling
+          e.stopPropagation(); // Prevent event from bubbling up
         } else if (this.isDragging) {
-          e.preventDefault();
+          e.preventDefault(); // Continue preventing scrolling
+          e.stopPropagation(); // Continue preventing event from bubbling up
           doDrag(currentTouchX, currentTouchY);
         }
       }
@@ -299,7 +302,7 @@ export class Dialog {
 
     const onTouchStart = (e: TouchEvent) => {
       if (e.touches.length === 1) {
-        e.stopPropagation();
+        // Do NOT call e.preventDefault() or e.stopPropagation() here immediately
         initialTouchX = e.touches[0].clientX;
         initialTouchY = e.touches[0].clientY;
         document.addEventListener("touchmove", onTouchMove, { passive: false });
@@ -315,10 +318,13 @@ export class Dialog {
         const deltaY = Math.abs(currentTouchY - initialTouchY);
 
         if (!this.isResizing && (deltaX > RESIZE_THRESHOLD || deltaY > RESIZE_THRESHOLD)) {
+          // Only start resize and prevent default if threshold is met
           startResize(initialTouchX, initialTouchY);
-          e.preventDefault();
+          e.preventDefault(); // Prevent scrolling
+          e.stopPropagation(); // Prevent event from bubbling up
         } else if (this.isResizing) {
-          e.preventDefault();
+          e.preventDefault(); // Continue preventing scrolling
+          e.stopPropagation(); // Continue preventing event from bubbling up
           doResize(currentTouchX, currentTouchY);
         }
       }
