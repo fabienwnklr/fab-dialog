@@ -32,7 +32,7 @@ const VanillaDialogWrapper: React.FC<VanillaDialogWrapperProps> = ({ title, cont
 
   return (
     <div className="flex flex-col items-center space-y-4">
-      <div className="flex items-center space-x-4">
+      <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4">
         <Select value={dialogSize} onValueChange={(value: DialogOptions['size']) => setDialogSize(value)}>
           <SelectTrigger 
             className={cn(
