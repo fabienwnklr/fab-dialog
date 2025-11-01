@@ -3,9 +3,9 @@ import Footer from "@/components/Footer";
 import VanillaDialogWrapper from "@/components/VanillaDialogWrapper";
 import EventLog from "@/components/EventLog";
 import HeroBanner from "@/components/HeroBanner";
-import FeaturesSection from "@/components/FeaturesSection"; // Import the new FeaturesSection component
-import { useEffect } from "react"; // Import useEffect
-import { useLocation } from "react-router-dom"; // Import useLocation
+import FeaturesSection from "@/components/FeaturesSection";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 const Index = () => {
   const location = useLocation();
@@ -23,9 +23,9 @@ const Index = () => {
     <div className="min-h-screen flex flex-col bg-gray-100 dark:bg-gray-900">
       <Navbar />
       <main className="flex-grow mx-auto p-4 flex flex-col items-center">
-        <HeroBanner /> {/* Display the HeroBanner */}
+        <HeroBanner />
 
-        <FeaturesSection /> {/* Display the new FeaturesSection */}
+        <FeaturesSection />
 
         <div id="dialog-manager-section" className="text-center bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md mb-8 w-full">
           <h1 className="text-3xl font-bold mb-4 text-gray-900 dark:text-gray-100">Gestionnaire de Boîtes de Dialogue</h1>
@@ -39,7 +39,7 @@ const Index = () => {
         </div>
         
         <div className="mt-8 w-full">
-          <EventLog /> {/* Display the event log */}
+          <EventLog />
         </div>
       </main>
       <Footer />

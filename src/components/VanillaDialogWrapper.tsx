@@ -3,9 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { dialogManager } from "@my-app/core/src/dialogManager";
-import { DialogOptions } from "@my-app/core/src/dialog"; // Import DialogOptions
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"; // Import shadcn Select components
-import { cn } from "@/lib/utils"; // Import cn utility for merging classes
+import { DialogOptions } from "@my-app/core/src/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 
 interface VanillaDialogWrapperProps {
   title: string;
@@ -14,7 +14,7 @@ interface VanillaDialogWrapperProps {
 
 const VanillaDialogWrapper: React.FC<VanillaDialogWrapperProps> = ({ title, content }) => {
   const tabsContainerRef = useRef<HTMLDivElement>(null);
-  const [dialogSize, setDialogSize] = useState<DialogOptions['size']>('medium'); // État pour la taille de la boîte de dialogue
+  const [dialogSize, setDialogSize] = useState<DialogOptions['size']>('medium');
 
   useEffect(() => {
     if (tabsContainerRef.current) {
@@ -26,7 +26,7 @@ const VanillaDialogWrapper: React.FC<VanillaDialogWrapperProps> = ({ title, cont
     dialogManager.createDialog({
       title: `${title} #${dialogManager.activeDialogs.size + 1}`,
       content: `${content} Ceci est la boîte de dialogue numéro ${dialogManager.activeDialogs.size + 1}.`,
-      size: dialogSize, // Utilise la taille sélectionnée
+      size: dialogSize,
     });
   };
 
@@ -36,16 +36,16 @@ const VanillaDialogWrapper: React.FC<VanillaDialogWrapperProps> = ({ title, cont
         <Select value={dialogSize} onValueChange={(value: DialogOptions['size']) => setDialogSize(value)}>
           <SelectTrigger 
             className={cn(
-              "w-[180px] bg-white text-gray-900 border border-gray-200", // Styles pour le mode clair
-              "dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700" // Styles pour le mode sombre
+              "w-[180px] bg-white text-gray-900 border border-gray-200",
+              "dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
             )}
           >
             <SelectValue placeholder="Taille de la boîte de dialogue" />
           </SelectTrigger>
           <SelectContent
             className={cn(
-              "bg-white text-gray-900 border border-gray-200", // Styles pour le mode clair
-              "dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700" // Styles pour le mode sombre
+              "bg-white text-gray-900 border border-gray-200",
+              "dark:bg-gray-900 dark:text-gray-100 dark:border-gray-700"
             )}
           >
             <SelectItem value="small">Petite</SelectItem>
@@ -60,7 +60,7 @@ const VanillaDialogWrapper: React.FC<VanillaDialogWrapperProps> = ({ title, cont
         Les boîtes de dialogue sont maintenant gérées par la bibliothèque principale, y compris les onglets ci-dessous.
       </p>
       <div ref={tabsContainerRef} className="w-full">
-        {/* VanillaDialogTabs will render here */}
+        
       </div>
     </div>
   );
