@@ -145,31 +145,26 @@ export class Dialog {
   }
 
   private setupDrag(handle: HTMLElement, element: HTMLElement) {
-    const onMouseDown = (e: MouseEvent) => {
-      if (this.isResizing || this.isExpanded) return; // Disable drag if expanded
-      e.preventDefault();
-      e.stopPropagation();
+    const startDrag = (clientX: number, clientY: number) => {
+      if (this.isResizing || this.isExpanded) return;
       this.isDragging = true;
-      this.offsetX = e.clientX - element.getBoundingClientRect().left;
-      this.offsetY = e.clientY - element.getBoundingClientRect().top;
+      this.offsetX = clientX - element.getBoundingClientRect().left;
+      this.offsetY = clientY - element.getBoundingClientRect().top;
       handle.style.cursor = "grabbing";
       document.body.classList.add('no-select');
-      element.style.transition = "none"; // Disable transition during drag
-      document.addEventListener("mousemove", onMouseMove);
-      document.addEventListener("mouseup", onMouseUp);
+      element.style.transition = "none";
       dialogManager.bringToFront(this.id);
     };
 
-    const onMouseMove = (e: MouseEvent) => {
+    const doDrag = (clientX: number, clientY: number) => {
       if (!this.isDragging) return;
-      e.preventDefault();
 
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
       const dialogRect = element.getBoundingClientRect();
 
-      let newLeft = e.clientX - this.offsetX;
-      let newTop = e.clientY - this.offsetY;
+      let newLeft = clientX - this.offsetX;
+      let newTop = clientY - this.offsetY;
 
       newLeft = Math.max(0, newLeft);
       newLeft = Math.min(newLeft, viewportWidth - dialogRect.width);
@@ -181,40 +176,76 @@ export class Dialog {
       element.style.top = `${newTop}px`;
     };
 
-    const onMouseUp = () => {
+    const endDrag = () => {
       this.isDragging = false;
       handle.style.cursor = "grab";
       document.body.classList.remove('no-select');
-      element.style.transition = ""; // Re-enable transition after drag
+      element.style.transition = "";
+    };
+
+    const onMouseDown = (e: MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      startDrag(e.clientX, e.clientY);
+      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mouseup", onMouseUp);
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      e.preventDefault();
+      doDrag(e.clientX, e.clientY);
+    };
+
+    const onMouseUp = () => {
+      endDrag();
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseup", onMouseUp);
     };
 
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        e.preventDefault(); // Prevent scrolling/zooming
+        e.stopPropagation();
+        startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        document.addEventListener("touchmove", onTouchMove, { passive: false });
+        document.addEventListener("touchend", onTouchEnd);
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        e.preventDefault(); // Prevent scrolling/zooming
+        doDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    };
+
+    const onTouchEnd = () => {
+      endDrag();
+      document.removeEventListener("touchmove", onTouchMove);
+      document.removeEventListener("touchend", onTouchEnd);
+    };
+
     handle.addEventListener("mousedown", onMouseDown);
+    handle.addEventListener("touchstart", onTouchStart, { passive: false });
   }
 
   private setupResize(handle: HTMLElement, element: HTMLElement) {
-    const onMouseDown = (e: MouseEvent) => {
+    const startResize = (clientX: number, clientY: number) => {
       if (this.isDragging || this.isExpanded) return; // Disable resize if expanded
-      e.preventDefault();
-      e.stopPropagation();
       this.isResizing = true;
       this.initialWidth = element.offsetWidth;
       this.initialHeight = element.offsetHeight;
-      this.initialMouseX = e.clientX;
-      this.initialMouseY = e.clientY;
+      this.initialMouseX = clientX;
+      this.initialMouseY = clientY;
       element.style.transition = "none";
       document.body.classList.add('no-select');
-      document.addEventListener("mousemove", onMouseMove);
-      document.addEventListener("mouseup", onMouseUp);
       dialogManager.bringToFront(this.id);
     };
 
-    const onMouseMove = (e: MouseEvent) => {
+    const doResize = (clientX: number, clientY: number) => {
       if (!this.isResizing) return;
-      e.preventDefault();
-      const dx = e.clientX - this.initialMouseX;
-      const dy = e.clientY - this.initialMouseY;
+      const dx = clientX - this.initialMouseX;
+      const dy = clientY - this.initialMouseY;
 
       const newWidth = Math.max(this.initialWidth + dx, 300); // Minimum width
       const newHeight = Math.max(this.initialHeight + dy, 200); // Minimum height
@@ -223,15 +254,56 @@ export class Dialog {
       element.style.height = `${Math.min(newHeight, window.innerHeight)}px`;
     };
 
-    const onMouseUp = () => {
+    const endResize = () => {
       this.isResizing = false;
       element.style.transition = "";
       document.body.classList.remove('no-select');
+    };
+
+    const onMouseDown = (e: MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      startResize(e.clientX, e.clientY);
+      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mouseup", onMouseUp);
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      e.preventDefault();
+      doResize(e.clientX, e.clientY);
+    };
+
+    const onMouseUp = () => {
+      endResize();
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseup", onMouseUp);
     };
 
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        e.preventDefault(); // Prevent scrolling/zooming
+        e.stopPropagation();
+        startResize(e.touches[0].clientX, e.touches[0].clientY);
+        document.addEventListener("touchmove", onTouchMove, { passive: false });
+        document.addEventListener("touchend", onTouchEnd);
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        e.preventDefault(); // Prevent scrolling/zooming
+        doResize(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    };
+
+    const onTouchEnd = () => {
+      endResize();
+      document.removeEventListener("touchmove", onTouchMove);
+      document.removeEventListener("touchend", onTouchEnd);
+    };
+
     handle.addEventListener("mousedown", onMouseDown);
+    handle.addEventListener("touchstart", onTouchStart, { passive: false });
   }
 
   public render() {
