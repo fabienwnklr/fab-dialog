@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import { Home, BookOpenText } from "lucide-react"; // Removed PlayCircle icon
+import { Home, BookOpenText } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "./ThemeToggle"; // Import ThemeToggle
+import { ThemeToggle } from "./ThemeToggle";
 
 const Navbar: React.FC = () => {
   return (
@@ -13,19 +13,18 @@ const Navbar: React.FC = () => {
         <Link to="/" className="text-2xl font-bold">
           FabDialog
         </Link>
-        <div className="flex items-center space-x-4"> {/* Use flex to align items */}
+        <div className="flex items-center space-x-4">
           <Button variant="ghost" asChild>
             <Link to="/">
               <Home className="mr-2 h-4 w-4" /> Accueil
             </Link>
           </Button>
-          {/* Removed "Tester FabDialog" button */}
           <Button variant="ghost" asChild>
             <Link to="/documentation">
               <BookOpenText className="mr-2 h-4 w-4" /> Documentation
             </Link>
           </Button>
-          <ThemeToggle /> {/* Add the ThemeToggle component */}
+          <ThemeToggle />
         </div>
       </div>
     </nav>
