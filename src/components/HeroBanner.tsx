@@ -15,7 +15,7 @@ const HeroBanner: React.FC = () => {
         <p className="mt-4 text-xl sm:text-2xl opacity-90">
           Découvrez la puissance des boîtes de dialogue interactives et des composants modernes pour votre application React.
         </p>
-        <div className="mt-10 flex justify-center space-x-4">
+        <div className="mt-10 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
           <Button size="lg" variant="secondary" asChild>
             <Link to="/#dialog-manager-section">
               <PlayCircle className="mr-2 h-4 w-4" /> Tester FabDialog
