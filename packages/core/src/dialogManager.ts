@@ -18,6 +18,21 @@ export class DialogManager {
   private _focusedDialogId: string | null = null;
   private _vanillaDialogTabs: VanillaDialogTabs | null = null;
 
+  constructor() {
+    this.setupGlobalEventListeners();
+  }
+
+  private setupGlobalEventListeners() {
+    window.addEventListener('keydown', this.handleGlobalKeyDown);
+  }
+
+  private handleGlobalKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && this._focusedDialogId) {
+      event.preventDefault(); // Empêche le comportement par défaut du navigateur
+      this.closeDialog(this._focusedDialogId);
+    }
+  };
+
   initVanillaTabs(containerElement?: HTMLElement, position?: 'top' | 'bottom' | 'left' | 'right') {
     this._vanillaDialogTabs = new VanillaDialogTabs(this, { containerElement, position });
     this.updateVanillaTabs();
