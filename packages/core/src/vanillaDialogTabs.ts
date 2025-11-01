@@ -161,15 +161,6 @@ export class VanillaDialogTabs {
         }
       });
 
-      // Add middle mouse click listener to close the dialog
-      tabElement.addEventListener("mouseup", (e) => {
-        if (e.button === 1) { // Middle mouse button
-          e.preventDefault();
-          e.stopPropagation();
-          this.dialogManager.closeDialog(dialog.id);
-        }
-      });
-
       this.tabsListElement?.appendChild(tabElement);
     });
     // Add a small delay to ensure layout is calculated after DOM updates
