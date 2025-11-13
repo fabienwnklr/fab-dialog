@@ -31,14 +31,20 @@ export class VanillaDialogTabs {
 
   private renderBaseStructure() {
     this.containerElement.className = `fab-dialog-tabs-container fab-dialog-tabs-container--${this.position}`;
+    this.containerElement.setAttribute("role", "tablist"); // Ajout pour l'accessibilité
+    this.containerElement.setAttribute("aria-label", "Onglets des boîtes de dialogue"); // Ajout pour l'accessibilité
+
+    const leftButtonLabel = (this.position === 'left' || this.position === 'right') ? "Faire défiler les onglets vers le haut" : "Faire défiler les onglets vers la gauche";
+    const rightButtonLabel = (this.position === 'left' || this.position === 'right') ? "Faire défiler les onglets vers le bas" : "Faire défiler les onglets vers la droite";
+
     this.containerElement.innerHTML = `
-      <button class="fab-dialog-scroll-button fab-dialog-scroll-button--left hidden">
+      <button class="fab-dialog-scroll-button fab-dialog-scroll-button--left hidden" aria-label="${leftButtonLabel}">
           ${CHEVRON_LEFT_ICON_SVG}
       </button>
       <div class="fab-dialog-tabs-scroll-wrapper">
           <div class="fab-dialog-tabs-list"></div>
       </div>
-      <button class="fab-dialog-scroll-button fab-dialog-scroll-button--right hidden">
+      <button class="fab-dialog-scroll-button fab-dialog-scroll-button--right hidden" aria-label="${rightButtonLabel}">
           ${CHEVRON_RIGHT_ICON_SVG}
       </button>
     `;
@@ -124,8 +130,13 @@ export class VanillaDialogTabs {
       const tabElement = document.createElement("button");
       tabElement.className = "fab-dialog-tab";
       tabElement.setAttribute("data-dialog-id", dialog.id);
+      tabElement.setAttribute("role", "tab"); // Ajout pour l'accessibilité
+      tabElement.setAttribute("aria-controls", dialog.id); // L'onglet contrôle la boîte de dialogue avec cet ID
 
-      if (dialog.id === focusedDialogId && !dialog.isMinimized) {
+      const isSelected = (dialog.id === focusedDialogId && !dialog.isMinimized);
+      tabElement.setAttribute("aria-selected", String(isSelected)); // Ajout pour l'accessibilité
+
+      if (isSelected) {
         tabElement.classList.add("fab-dialog-tab--selected");
       }
       if (dialog.isMinimized) {
@@ -147,6 +158,7 @@ export class VanillaDialogTabs {
       const closeButton = document.createElement("button");
       closeButton.className = "fab-dialog-tab-close-button";
       closeButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+      closeButton.setAttribute("aria-label", `Fermer la boîte de dialogue ${dialog.options.title}`); // Ajout pour l'accessibilité
       closeButton.addEventListener("click", (e) => {
         e.stopPropagation();
         this.dialogManager.closeDialog(dialog.id);

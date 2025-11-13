@@ -79,6 +79,9 @@ export class Dialog {
     dialog.id = this.id;
     dialog.className = "fab-dialog";
     dialog.style.zIndex = "1000";
+    dialog.setAttribute("role", "dialog"); // Ajout pour l'accessibilité
+    dialog.setAttribute("aria-labelledby", `${this.id}-title`); // Ajout pour l'accessibilité
+    dialog.setAttribute("tabindex", "-1"); // Permet de focaliser la boîte de dialogue
 
     dialog.addEventListener("mousedown", (_e) => {
       if (!this.isDragging && !this.isResizing) {
@@ -88,7 +91,12 @@ export class Dialog {
 
     const header = document.createElement("div");
     header.className = "fab-dialog-header";
-    header.innerHTML = `<h3 class="fab-dialog-title">${this.options.title}</h3>`;
+    
+    const titleElement = document.createElement("h3");
+    titleElement.className = "fab-dialog-title";
+    titleElement.id = `${this.id}-title`; // Ajout d'un ID pour aria-labelledby
+    titleElement.textContent = this.options.title;
+    header.appendChild(titleElement);
 
     const controls = document.createElement("div");
     controls.className = "fab-dialog-controls";
@@ -97,6 +105,7 @@ export class Dialog {
     this.minimizeButtonElement = document.createElement("button");
     this.minimizeButtonElement.className = "fab-dialog-control-button fab-dialog-minimize-button";
     this.minimizeButtonElement.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-minus"><path d="M5 12h14"/></svg>`;
+    this.minimizeButtonElement.setAttribute("aria-label", "Minimiser la boîte de dialogue"); // Ajout pour l'accessibilité
     this.minimizeButtonElement.onclick = (e) => {
       e.stopPropagation();
       this.minimize();
@@ -107,6 +116,8 @@ export class Dialog {
     this.expandButtonElement = document.createElement("button");
     this.expandButtonElement.className = "fab-dialog-control-button fab-dialog-expand-button";
     this.expandButtonElement.innerHTML = MAXIMIZE_ICON_SVG; // Initial icon is maximize
+    this.expandButtonElement.setAttribute("aria-label", "Agrandir la boîte de dialogue"); // Ajout pour l'accessibilité
+    this.expandButtonElement.setAttribute("aria-expanded", "false"); // Ajout pour l'accessibilité
     this.expandButtonElement.onclick = (e) => {
       e.stopPropagation();
       this.toggleExpand();
@@ -117,6 +128,7 @@ export class Dialog {
     this.closeButtonElement = document.createElement("button");
     this.closeButtonElement.className = "fab-dialog-control-button fab-dialog-close-button";
     this.closeButtonElement.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+    this.closeButtonElement.setAttribute("aria-label", `Fermer la boîte de dialogue ${this.options.title}`); // Ajout pour l'accessibilité
     this.closeButtonElement.onclick = (e) => {
       e.stopPropagation();
       this.close();
@@ -135,6 +147,7 @@ export class Dialog {
 
     const resizeHandle = document.createElement("div");
     resizeHandle.className = "fab-dialog-resize-handle";
+    resizeHandle.setAttribute("aria-label", "Redimensionner la boîte de dialogue"); // Ajout pour l'accessibilité
 
     dialog.appendChild(header);
     dialog.appendChild(contentWrapper);
@@ -412,6 +425,8 @@ export class Dialog {
   public setExpandIcon(isExpanded: boolean) {
     if (this.expandButtonElement) {
       this.expandButtonElement.innerHTML = isExpanded ? MINIMIZE_ICON_SVG_FOR_EXPAND : MAXIMIZE_ICON_SVG;
+      this.expandButtonElement.setAttribute("aria-label", isExpanded ? "Restaurer la boîte de dialogue" : "Agrandir la boîte de dialogue");
+      this.expandButtonElement.setAttribute("aria-expanded", String(isExpanded));
     }
   }
 }
