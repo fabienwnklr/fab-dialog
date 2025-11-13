@@ -62,6 +62,9 @@
   font-size: var(--fab-dialog-title-font-size);
   font-weight: var(--fab-dialog-title-font-weight);
   flex-grow: 1;
+  white-space: nowrap; /* Empêche le texte de passer à la ligne */
+  overflow: hidden; /* Cache le texte qui dépasse */
+  text-overflow: ellipsis; /* Affiche des points de suspension pour le texte caché */
 }
 
 .fab-dialog-controls {
