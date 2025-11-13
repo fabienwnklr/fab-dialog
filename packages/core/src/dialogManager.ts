@@ -74,17 +74,16 @@ export class DialogManager {
     const dialog = this.activeDialogs.get(dialogId);
     if (!dialog || dialog.isMinimized) return;
 
-    if (dialog.isExpanded) {
-      this.contractDialog(dialogId); // Contract before minimizing
-    }
-
-    dialog.isMinimized = true;
-    dialog._previousPosition = { // Store position before removing from DOM
+    // Store the current visual state and expanded status before minimizing
+    dialog._preMinimizePosition = {
       left: dialog.dialogElement!.style.left,
       top: dialog.dialogElement!.style.top,
       width: dialog.dialogElement!.style.width,
       height: dialog.dialogElement!.style.height,
     };
+    dialog._wasExpandedBeforeMinimize = dialog.isExpanded;
+
+    dialog.isMinimized = true;
     if (dialog.dialogElement && document.body.contains(dialog.dialogElement)) {
       document.body.removeChild(dialog.dialogElement);
     }
@@ -102,14 +101,26 @@ export class DialogManager {
       document.body.appendChild(dialog.dialogElement);
     }
 
-    if (dialog._previousPosition) {
-      dialog.dialogElement!.style.left = dialog._previousPosition.left;
-      dialog.dialogElement!.style.top = dialog._previousPosition.top;
-      dialog.dialogElement!.style.width = dialog._previousPosition.width;
-      dialog.dialogElement!.style.height = dialog._previousPosition.height;
+    // Use _preMinimizePosition to restore the dialog's visual state
+    if (dialog._preMinimizePosition) {
+      dialog.dialogElement!.style.left = dialog._preMinimizePosition.left;
+      dialog.dialogElement!.style.top = dialog._preMinimizePosition.top;
+      dialog.dialogElement!.style.width = dialog._preMinimizePosition.width;
+      dialog.dialogElement!.style.height = dialog._preMinimizePosition.height;
       dialog.dialogElement!.style.transform = "none";
+
+      // Restore the expanded state based on _wasExpandedBeforeMinimize
+      if (dialog._wasExpandedBeforeMinimize) {
+        dialog.dialogElement!.classList.add('fab-dialog--expanded');
+        dialog.setExpandIcon(true); // Set to minimize icon
+        dialog.isExpanded = true;
+      } else {
+        dialog.dialogElement!.classList.remove('fab-dialog--expanded');
+        dialog.setExpandIcon(false); // Set to maximize icon
+        dialog.isExpanded = false;
+      }
     } else {
-      // Fallback to center if no previous position
+      // Fallback to center if no previous position (shouldn't happen if minimized correctly)
       const rect = dialog.dialogElement!.getBoundingClientRect();
       const initialWidth = Math.max(rect.width, 50);
       const initialHeight = Math.max(rect.height, 160);
@@ -120,6 +131,9 @@ export class DialogManager {
       dialog.dialogElement!.style.left = `${initialLeft}px`;
       dialog.dialogElement!.style.top = `${initialTop}px`;
       dialog.dialogElement!.style.transform = "none";
+      dialog.dialogElement!.classList.remove('fab-dialog--expanded');
+      dialog.setExpandIcon(false);
+      dialog.isExpanded = false;
     }
     this.bringToFront(dialogId); // Restore also brings to front
     this.dispatchDialogEvent(DIALOG_EVENTS.RESTORED, dialogId);

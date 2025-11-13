@@ -17,7 +17,9 @@ export class Dialog {
   public options: DialogOptions;
   public isMinimized: boolean = false;
   public isExpanded: boolean = false;
-  public _previousPosition: { left: string; top: string; width: string; height: string; } | null = null;
+  public _previousPosition: { left: string; top: string; width: string; height: string; } | null = null; // Stores state before expansion
+  public _preMinimizePosition: { left: string; top: string; width: string; height: string; } | null = null; // Stores state before minimization
+  public _wasExpandedBeforeMinimize: boolean = false; // Flag to remember if it was expanded before minimizing
 
   // Références aux éléments des boutons de contrôle
   public minimizeButtonElement: HTMLElement | null = null;
